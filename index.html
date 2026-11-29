@@ -3,151 +3,485 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lin Lan — 控制专业硕士，机器人与航天方向">
-  <meta name="theme-color" content="#090b0f">
-  <title>Lin Lan — Robotics & Aerospace</title>
+  <meta name="description" content="Lin Lan — 在读控制专业硕士，专注于机器人、具身智能、自动驾驶与航天方向">
+  <meta name="theme-color" content="#05080d">
+  <link rel="canonical" href="https://duanlyu-cloud.github.io/">
+  <meta property="og:title" content="Lin Lan — Robotics &amp; Aerospace">
+  <meta property="og:description" content="Control Engineering M.Sc. student focused on Robotics, Embodied AI, Autonomous Systems, and Aerospace.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://duanlyu-cloud.github.io/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lin Lan — Robotics &amp; Aerospace">
+  <meta name="twitter:description" content="Control Engineering M.Sc. student focused on Robotics, Embodied AI, Autonomous Systems, and Aerospace.">
+  <title>Lin Lan — 机器人与航天</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas id="grid-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#top" data-i18n="skipLink">跳转到主内容</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="hud-canvas" aria-hidden="true"></canvas>
+  <div class="hud-atmosphere" aria-hidden="true"></div>
 
-  <nav class="nav">
-    <a class="brand" href="#top"><span class="brand-mark">LL</span><span>Lin Lan</span></a>
-    <div class="nav-links">
-      <a href="#about" data-i18n="navAbout">关于</a>
-      <a href="#projects" data-i18n="navProjects">项目</a>
-      <a href="#experience" data-i18n="navExperience">经历</a>
-      <a href="#contact" data-i18n="navContact">联系</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">LL</span>
+        <span class="brand-text">
+          <strong>Lin Lan</strong>
+          <small>CTRL // ROB</small>
+        </span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#about" data-section="about"><span class="nav-num">01</span><span data-i18n="navAbout">关于</span></a>
+        <a href="#projects" data-section="projects"><span class="nav-num">02</span><span data-i18n="navProjects">项目</span></a>
+        <a href="#experience" data-section="experience"><span class="nav-num">03</span><span data-i18n="navExperience">经历</span></a>
+        <a href="#contact" data-section="contact"><span class="nav-num">04</span><span data-i18n="navContact">联系</span></a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="nav-telemetry" aria-hidden="true">
+          <span class="telemetry-led"></span>
+          <span id="hud-coords">X:000 Y:000</span>
+          <span class="telemetry-sep">/</span>
+          <span id="hud-scroll">00%</span>
+        </div>
+
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English">
+          <span class="lang-opt is-zh">中</span>
+          <span class="lang-divider">/</span>
+          <span class="lang-opt is-en">EN</span>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="打开导航菜单">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner hud-frame">
+        <p class="drawer-label">NAV // SYSTEM DIRECTORY</p>
+        <div class="drawer-links">
+          <a href="#about" data-section="about" data-drawer-link><span class="nav-num">01</span><span data-i18n="navAbout">关于</span><span aria-hidden="true">↘</span></a>
+          <a href="#projects" data-section="projects" data-drawer-link><span class="nav-num">02</span><span data-i18n="navProjects">项目</span><span aria-hidden="true">↘</span></a>
+          <a href="#experience" data-section="experience" data-drawer-link><span class="nav-num">03</span><span data-i18n="navExperience">经历</span><span aria-hidden="true">↘</span></a>
+          <a href="#contact" data-section="contact" data-drawer-link><span class="nav-num">04</span><span data-i18n="navContact">联系</span><span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="drawer-action" data-copy-email>
+            <span data-copy-label data-i18n="copyEmail">复制邮箱</span>
+            <span aria-hidden="true">⌘</span>
+          </button>
+          <a class="drawer-action" href="https://github.com/duanlyu-cloud" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
     </div>
-    <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
-  </nav>
+  </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span><span data-i18n="status">可沟通研究与求职机会</span></p>
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="eyebrow-code">SYS.ONLINE //</span>
+          <span data-i18n="status">可沟通研究与求职机会</span>
+        </p>
+
         <h1>Lin <span>Lan</span></h1>
+        <p class="hero-callsign">CONTROL · ROBOTICS · EMBODIED AI · AEROSPACE</p>
         <p class="hero-lead" data-i18n="heroLead">在读控制专业硕士 · 致力于机器人、具身智能与航天方向</p>
         <p class="hero-sub" data-i18n="heroSub">将控制理论、物理 AI 与工程实践结合，构建能够感知、决策并行动于真实世界的智能系统。</p>
+
+        <div class="hud-terminal hud-frame">
+          <div class="terminal-bar">
+            <div class="terminal-id">
+              <span class="terminal-leds" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal-host">ros2://lin-lan-node</span>
+              <span class="terminal-badge">NOMINAL</span>
+            </div>
+            <div class="terminal-tabs" role="tablist" aria-label="Telemetry queries">
+              <button type="button" class="terminal-tab is-active" role="tab" aria-selected="true" data-cmd="focus">focus</button>
+              <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-cmd="stack">stack</button>
+              <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-cmd="honors">honors</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="terminal-output" role="tabpanel" aria-live="polite">
+            <div class="term-cmd"><span class="term-prompt">$</span><span>ros2 topic echo /lin_lan/focus --once</span></div>
+            <div class="term-lines">
+              <div class="term-line"><span class="term-key">DOMAIN</span><span class="term-val">具身智能 / 机器人控制 / 航天与自主系统</span></div>
+              <div class="term-line"><span class="term-key">LOOP</span><span class="term-val">感知 → 决策 → 控制 → 真机执行</span></div>
+              <div class="term-line"><span class="term-key">STATUS</span><span class="term-val is-accent">可沟通科研合作与工程职位机会</span></div>
+            </div>
+          </div>
+        </div>
+
         <div class="hero-actions">
-          <a class="button primary" href="#projects" data-i18n="viewProjects">查看项目 <span>↘</span></a>
-          <a class="button ghost" href="mailto:duanlyu8@gmail.com" data-i18n="contactMe">联系我 <span>↗</span></a>
+          <a class="button primary" href="#projects">
+            <span data-i18n="viewProjects">查看项目</span>
+            <span aria-hidden="true">↘</span>
+          </a>
+          <a class="button ghost" href="mailto:lyuduan8@gmail.com">
+            <span data-i18n="contactMe">联系我</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button class="button subtle" type="button" data-copy-email>
+            <span data-copy-label data-i18n="copyEmail">复制邮箱</span>
+            <span class="copy-icon" aria-hidden="true">⌘</span>
+          </button>
         </div>
       </div>
 
-      <div class="orbit" aria-label="Research domains">
-        <div class="orbit-ring ring-one"></div>
-        <div class="orbit-ring ring-two"></div>
-        <div class="orbit-core"><span class="core-icon">AI</span></div>
-        <div class="orbit-label label-one" data-i18n="domainEmbodied">具身智能</div>
-        <div class="orbit-label label-two" data-i18n="domainControl">控制系统</div>
-        <div class="orbit-label label-three" data-i18n="domainAerospace">航天</div>
-        <div class="orbit-label label-four" data-i18n="domainAuto">自动驾驶</div>
+      <div class="hud-radar-panel">
+        <div class="orbit" aria-label="Research domains">
+          <svg class="radar-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <radialGradient id="radar-core-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#a9ff68" stop-opacity="0.22" />
+                <stop offset="60%" stop-color="#58d5ff" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#05080d" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="184" fill="url(#radar-core-glow)" />
+            <circle cx="200" cy="200" r="176" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="2 28.72" />
+            <circle cx="200" cy="200" r="162" fill="none" stroke="rgba(88,213,255,0.18)" stroke-width="1" stroke-dasharray="1 13.14" />
+            <circle cx="200" cy="200" r="136" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <circle cx="200" cy="200" r="92" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 6" />
+            <line x1="200" y1="24" x2="200" y2="376" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <line x1="24" y1="200" x2="376" y2="200" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <line x1="76" y1="76" x2="324" y2="324" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+            <line x1="324" y1="76" x2="76" y2="324" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+            <g id="radar-bearing" class="radar-bearing">
+              <line x1="200" y1="200" x2="200" y2="42" stroke="#a9ff68" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="200" cy="42" r="4" fill="#a9ff68" />
+            </g>
+            <path d="M52 80 L52 52 L80 52 M320 52 L348 52 L348 80 M52 320 L52 348 L80 348 M320 348 L348 348 L348 320" fill="none" stroke="rgba(169,255,104,0.35)" stroke-width="1.2" />
+          </svg>
+          <div class="radar-sweep" aria-hidden="true"></div>
+          <div class="orbit-ring ring-one" aria-hidden="true"></div>
+          <div class="orbit-ring ring-two" aria-hidden="true"></div>
+          <div class="orbit-core" aria-hidden="true"><span class="core-icon">AI</span></div>
+
+          <button type="button" class="orbit-label label-one is-active" data-domain="embodied" aria-pressed="true">
+            <span class="node-code">01</span>
+            <span data-i18n="domainEmbodied">具身智能</span>
+          </button>
+          <button type="button" class="orbit-label label-two" data-domain="control" aria-pressed="false">
+            <span class="node-code">02</span>
+            <span data-i18n="domainControl">控制系统</span>
+          </button>
+          <button type="button" class="orbit-label label-three" data-domain="aerospace" aria-pressed="false">
+            <span class="node-code">03</span>
+            <span data-i18n="domainAerospace">航天</span>
+          </button>
+          <button type="button" class="orbit-label label-four" data-domain="auto" aria-pressed="false">
+            <span class="node-code">04</span>
+            <span data-i18n="domainAuto">自动驾驶</span>
+          </button>
+        </div>
+
+        <div class="radar-readout hud-frame" id="radar-readout" aria-live="polite">
+          <div class="readout-head">
+            <span class="readout-code" id="radar-readout-code">NODE 01 // EMBODIED AI</span>
+            <span class="readout-ping">TRACKING</span>
+          </div>
+          <p class="readout-text" id="radar-readout-text">连接多模态感知与真实物理交互，使智能体具备面向复杂场景的泛化执行能力。</p>
+        </div>
       </div>
     </section>
 
-    <section class="metrics">
-      <article><strong>01</strong><span data-i18n="metricOne">控制工程</span></article>
-      <article><strong>02</strong><span data-i18n="metricTwo">机器人系统</span></article>
-      <article><strong>03</strong><span data-i18n="metricThree">具身智能</span></article>
-      <article><strong>04</strong><span data-i18n="metricFour">真实世界部署</span></article>
+    <section class="metrics reveal" aria-label="Core capabilities">
+      <article>
+        <div class="metric-meta"><span>CH.01</span><span>CTRL</span></div>
+        <div class="metric-main"><strong>01</strong><span data-i18n="metricOne">控制工程</span></div>
+      </article>
+      <article>
+        <div class="metric-meta"><span>CH.02</span><span>ROS 1/2</span></div>
+        <div class="metric-main"><strong>02</strong><span data-i18n="metricTwo">机器人系统</span></div>
+      </article>
+      <article>
+        <div class="metric-meta"><span>CH.03</span><span>PHYS.AI</span></div>
+        <div class="metric-main"><strong>03</strong><span data-i18n="metricThree">具身智能</span></div>
+      </article>
+      <article>
+        <div class="metric-meta"><span>CH.04</span><span>FIELD</span></div>
+        <div class="metric-main"><strong>04</strong><span data-i18n="metricFour">真实世界部署</span></div>
+      </article>
     </section>
 
-    <section class="section" id="about">
+    <section class="section reveal" id="about">
       <div class="section-heading">
-        <p class="section-index">01 / PROFILE</p>
-        <h2 data-i18n="aboutTitle">关于我</h2>
+        <div>
+          <p class="section-index">01 // PROFILE</p>
+          <h2 data-i18n="aboutTitle">关于我</h2>
+        </div>
+        <span class="section-tag">LOOP // CLOSED</span>
       </div>
+
       <div class="about-grid">
-        <p class="about-lead" data-i18n="aboutLead">我是一名在读控制专业硕士，专注于机器人、具身智能、自动驾驶与航天领域。</p>
+        <div class="about-primary">
+          <p class="about-lead" data-i18n="aboutLead">我是一名在读控制专业硕士，专注于机器人、具身智能、自动驾驶与航天领域。</p>
+          <div class="loop-diagram hud-frame" aria-label="Closed-loop system architecture">
+            <p class="panel-label" data-i18n="loopTitle">CLOSED-LOOP PIPELINE // 智能体闭环</p>
+            <div class="loop-nodes">
+              <div class="loop-node"><span>01</span><strong data-i18n="loopPerception">感知</strong></div>
+              <span class="loop-arrow" aria-hidden="true">→</span>
+              <div class="loop-node"><span>02</span><strong data-i18n="loopDecision">决策</strong></div>
+              <span class="loop-arrow" aria-hidden="true">→</span>
+              <div class="loop-node"><span>03</span><strong data-i18n="loopControl">控制</strong></div>
+              <span class="loop-arrow" aria-hidden="true">→</span>
+              <div class="loop-node is-accent"><span>04</span><strong data-i18n="loopActuation">执行</strong></div>
+            </div>
+          </div>
+        </div>
+
         <div class="about-copy">
           <p data-i18n="aboutText">我关注从感知到决策、再到控制执行的完整智能体闭环，追求在复杂、动态和非结构化环境中实现可靠运行。</p>
-          <div class="skill-list">
-            <span>ROS 1 / ROS 2</span>
-            <span>C++</span>
-            <span>Python</span>
-            <span data-i18n="skillControl">控制与系统</span>
-            <span>AI / CV</span>
-            <span>Physical AI</span>
+          <div class="skill-panel">
+            <p class="panel-label" data-i18n="stackLabel">SYSTEM STACK // 核心技术栈</p>
+            <div class="skill-list">
+              <span><i>01</i>ROS 1 / ROS 2</span>
+              <span><i>02</i>C++</span>
+              <span><i>03</i>Python</span>
+              <span><i>04</i><em data-i18n="skillControl">控制与系统</em></span>
+              <span><i>05</i>AI / CV</span>
+              <span><i>06</i>Physical AI</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="section reveal" id="projects">
       <div class="section-heading">
-        <p class="section-index">02 / WORK</p>
-        <h2 data-i18n="projectsTitle">精选项目</h2>
+        <div>
+          <p class="section-index">02 // WORK</p>
+          <h2 data-i18n="projectsTitle">精选项目</h2>
+        </div>
+        <div class="project-filters" role="group" aria-label="Project categories">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true"><span data-i18n="filterAll">全部</span> <small>[03]</small></button>
+          <button type="button" class="filter-btn" data-filter="robotics" aria-pressed="false" data-i18n="filterRobotics">机器人</button>
+          <button type="button" class="filter-btn" data-filter="autonomous" aria-pressed="false" data-i18n="filterAutonomous">自主系统</button>
+          <button type="button" class="filter-btn" data-filter="vision" aria-pressed="false" data-i18n="filterVision">多模态 AI</button>
+        </div>
       </div>
+
       <div class="project-grid">
-        <article class="project-card">
-          <a class="project-top" href="https://github.com/duanlyu-cloud/al-electrolysis-sampling-vehicle" target="_blank" rel="noopener">
-            <div class="project-visual"><span>ROS</span><span>NOETIC</span><span>UGV</span></div>
-            <div class="project-arrow">↗</div>
+        <article class="project-card hud-frame" data-category="robotics">
+          <div class="project-hud-bar">
+            <span>PRJ-01 // ROS1 NOETIC</span>
+            <span class="hud-state">ONLINE</span>
+          </div>
+          <a class="project-top" href="https://github.com/duanlyu-cloud/al-electrolysis-sampling-vehicle" target="_blank" rel="noopener noreferrer" aria-label="铝电解采样无人车 GitHub">
+            <div class="project-visual">
+              <svg class="schematic-svg" viewBox="0 0 360 190" aria-hidden="true">
+                <path d="M20 154 H340 M60 20 V170 M180 20 V170 M300 20 V170" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                <circle cx="118" cy="108" r="28" fill="none" stroke="#58d5ff" stroke-opacity="0.35" stroke-dasharray="4 4" />
+                <circle cx="118" cy="108" r="52" fill="none" stroke="#58d5ff" stroke-opacity="0.2" stroke-dasharray="3 6" />
+                <circle cx="118" cy="108" r="76" fill="none" stroke="#58d5ff" stroke-opacity="0.1" />
+                <rect x="78" y="114" width="84" height="28" rx="4" fill="#101824" stroke="#58d5ff" stroke-width="1.5" />
+                <circle cx="94" cy="146" r="9" fill="#05080d" stroke="#a9ff68" stroke-width="1.6" />
+                <circle cx="146" cy="146" r="9" fill="#05080d" stroke="#a9ff68" stroke-width="1.6" />
+                <rect x="108" y="102" width="20" height="12" rx="2" fill="#182436" stroke="#a9ff68" stroke-width="1.2" />
+                <polyline points="122,114 146,72 198,58 238,84" fill="none" stroke="#a9ff68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="146" cy="72" r="4" fill="#05080d" stroke="#a9ff68" stroke-width="1.6" />
+                <circle cx="198" cy="58" r="4" fill="#05080d" stroke="#a9ff68" stroke-width="1.6" />
+                <path d="M238 84 L249 77 M238 84 L249 91" stroke="#58d5ff" stroke-width="2" stroke-linecap="round" />
+                <rect x="262" y="76" width="38" height="44" rx="3" fill="none" stroke="rgba(255,255,255,0.22)" stroke-dasharray="3 3" />
+                <circle cx="281" cy="96" r="6" fill="rgba(169,255,104,0.25)" stroke="#a9ff68" stroke-width="1.2" />
+                <text x="24" y="34" fill="#58d5ff" font-family="monospace" font-size="9">LIDAR // 6-DOF</text>
+              </svg>
+              <div class="visual-badges"><span>ROS</span><span>NOETIC</span><span>UGV</span></div>
+            </div>
+            <div class="project-arrow" aria-hidden="true">↗</div>
           </a>
           <div class="project-info">
             <p class="project-type">ROBOTICS / ROS1</p>
             <h3 data-i18n="projectOneName">铝电解采样无人车</h3>
             <p data-i18n="projectOneDesc">基于 ROS1 / Ubuntu 20.04 catkin 工作空间的分层模块化机器人系统，面向工业采样场景。</p>
             <div class="tags"><span>C++</span><span>ROS1</span><span>Ubuntu</span></div>
+            <div class="project-footer">
+              <a class="project-link" href="https://github.com/duanlyu-cloud/al-electrolysis-sampling-vehicle" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="viewSource">GitHub 源码</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-top" href="https://github.com/duanlyu-cloud/unmanned-special-vehicle" target="_blank" rel="noopener">
-            <div class="project-visual vehicle-two"><span>AUTO</span><span>CONTROL</span><span>UGV</span></div>
-            <div class="project-arrow">↗</div>
+        <article class="project-card hud-frame" data-category="autonomous">
+          <div class="project-hud-bar">
+            <span>PRJ-02 // AUTONOMOUS</span>
+            <span class="hud-state">ACTIVE</span>
+          </div>
+          <a class="project-top" href="https://github.com/duanlyu-cloud/unmanned-special-vehicle" target="_blank" rel="noopener noreferrer" aria-label="无人特种车辆 GitHub">
+            <div class="project-visual vehicle-two">
+              <svg class="schematic-svg" viewBox="0 0 360 190" aria-hidden="true">
+                <path d="M20 46 H340 M20 96 H340 M20 146 H340" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                <path d="M46 132 C108 132, 134 64, 212 64 C264 64, 290 96, 326 88" fill="none" stroke="#a9ff68" stroke-width="2" stroke-dasharray="6 4" />
+                <path d="M98 112 L212 42 L212 106 Z" fill="rgba(88,213,255,0.08)" stroke="#58d5ff" stroke-opacity="0.32" stroke-width="1" />
+                <rect x="64" y="114" width="54" height="30" rx="5" fill="#101824" stroke="#a9ff68" stroke-width="1.6" />
+                <line x1="80" y1="129" x2="108" y2="129" stroke="#58d5ff" stroke-width="1.5" />
+                <circle cx="154" cy="84" r="4" fill="#a9ff68" />
+                <circle cx="212" cy="64" r="5" fill="#05080d" stroke="#a9ff68" stroke-width="1.8" />
+                <circle cx="288" cy="88" r="4" fill="#58d5ff" />
+                <rect x="234" y="122" width="102" height="24" rx="2" fill="#0a111a" stroke="rgba(255,255,255,0.16)" />
+                <text x="244" y="138" fill="#a9ff68" font-family="monospace" font-size="9">CTRL · NAV · ACT</text>
+                <text x="24" y="34" fill="#a9ff68" font-family="monospace" font-size="9">PATH // TELEMETRY</text>
+              </svg>
+              <div class="visual-badges"><span>AUTO</span><span>CONTROL</span><span>UGV</span></div>
+            </div>
+            <div class="project-arrow" aria-hidden="true">↗</div>
           </a>
           <div class="project-info">
             <p class="project-type">AUTONOMOUS SYSTEM</p>
             <h3 data-i18n="projectTwoName">无人特种车辆</h3>
             <p data-i18n="projectTwoDesc">面向复杂任务环境的无人车辆工程实践，探索感知、决策与自主执行。</p>
             <div class="tags"><span>C++</span><span data-i18n="tagAuto">自主系统</span></div>
+            <div class="project-footer">
+              <a class="project-link" href="https://github.com/duanlyu-cloud/unmanned-special-vehicle" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="viewSource">GitHub 源码</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-top" href="https://github.com/duanlyu-cloud/clip-visual-demo" target="_blank" rel="noopener">
-            <div class="project-visual vision"><span>CLIP</span><span>VISION</span><span>AI</span></div>
-            <div class="project-arrow">↗</div>
+        <article class="project-card hud-frame" data-category="vision">
+          <div class="project-hud-bar">
+            <span>PRJ-03 // LIVE DEMO</span>
+            <span class="hud-state is-live">DEMO</span>
+          </div>
+          <a class="project-top" href="https://duanlyu-cloud.github.io/clip-visual-demo/clip.html" target="_blank" rel="noopener noreferrer" aria-label="CLIP 可视化演示在线体验">
+            <div class="project-visual vision">
+              <svg class="schematic-svg" viewBox="0 0 360 190" aria-hidden="true">
+                <rect x="34" y="42" width="66" height="36" rx="3" fill="#101824" stroke="#58d5ff" stroke-width="1.4" />
+                <text x="67" y="64" text-anchor="middle" fill="#f2f5fa" font-family="monospace" font-size="10">IMG ENC</text>
+                <rect x="34" y="102" width="66" height="36" rx="3" fill="#101824" stroke="#a9ff68" stroke-width="1.4" />
+                <text x="67" y="124" text-anchor="middle" fill="#f2f5fa" font-family="monospace" font-size="10">TXT ENC</text>
+                <path d="M100 60 H156 M100 120 H156" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" stroke-dasharray="3 3" />
+                <g transform="translate(174, 34)">
+                  <rect x="0" y="0" width="24" height="24" fill="#a9ff68" fill-opacity="0.72" stroke="#a9ff68" />
+                  <rect x="28" y="0" width="24" height="24" fill="#15202e" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="56" y="0" width="24" height="24" fill="#101824" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="84" y="0" width="24" height="24" fill="#101824" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="0" y="28" width="24" height="24" fill="#101824" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="28" y="28" width="24" height="24" fill="#58d5ff" fill-opacity="0.65" stroke="#58d5ff" />
+                  <rect x="56" y="28" width="24" height="24" fill="#15202e" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="84" y="28" width="24" height="24" fill="#101824" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="0" y="56" width="24" height="24" fill="#101824" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="28" y="56" width="24" height="24" fill="#15202e" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="56" y="56" width="24" height="24" fill="#a9ff68" fill-opacity="0.72" stroke="#a9ff68" />
+                  <rect x="84" y="56" width="24" height="24" fill="#15202e" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="0" y="84" width="24" height="24" fill="#101824" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="28" y="84" width="24" height="24" fill="#101824" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="56" y="84" width="24" height="24" fill="#15202e" stroke="rgba(255,255,255,0.12)" />
+                  <rect x="84" y="84" width="24" height="24" fill="#58d5ff" fill-opacity="0.65" stroke="#58d5ff" />
+                </g>
+                <text x="24" y="26" fill="#58d5ff" font-family="monospace" font-size="9">COSINE SIMILARITY</text>
+              </svg>
+              <div class="visual-badges"><span>CLIP</span><span>VISION</span><span>AI</span></div>
+            </div>
+            <div class="project-arrow" aria-hidden="true">↗</div>
           </a>
           <div class="project-info">
             <p class="project-type">COMPUTER VISION / AI</p>
             <h3 data-i18n="projectThreeName">CLIP 可视化演示</h3>
             <p data-i18n="projectThreeDesc">面向视觉与语义理解的交互式演示，探索多模态人工智能的直观表达。</p>
             <div class="tags"><span>HTML</span><span>CLIP</span><span>Multimodal</span></div>
+            <div class="project-footer">
+              <a class="project-link is-demo" href="https://duanlyu-cloud.github.io/clip-visual-demo/clip.html" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="liveDemo">在线演示</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="project-link" href="https://github.com/duanlyu-cloud/clip-visual-demo" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="viewSource">GitHub 源码</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="experience">
+    <section class="section reveal" id="experience">
       <div class="section-heading">
-        <p class="section-index">03 / JOURNEY</p>
-        <h2 data-i18n="experienceTitle">经历与荣誉</h2>
+        <div>
+          <p class="section-index">03 // MISSION LOG</p>
+          <h2 data-i18n="experienceTitle">经历与荣誉</h2>
+        </div>
+        <span class="section-tag">LOG // VERIFIED</span>
       </div>
+
       <div class="timeline">
-        <article>
-          <time data-i18n="educationPeriod">硕士阶段</time>
-          <div><p class="timeline-role" data-i18n="education">控制专业硕士研究生</p><p data-i18n="educationDesc">控制理论、机器人与智能系统方向</p></div>
+        <article class="timeline-item">
+          <div class="timeline-time">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time data-i18n="educationPeriod">硕士阶段</time>
+            <span class="timeline-badge is-active">ACTIVE</span>
+          </div>
+          <div class="timeline-content">
+            <p class="timeline-role" data-i18n="education">控制专业硕士研究生</p>
+            <p class="timeline-desc" data-i18n="educationDesc">控制理论、机器人与智能系统方向</p>
+          </div>
         </article>
-        <article>
-          <time>2024</time>
-          <div><p class="timeline-role" data-i18n="davosAward">瑞士达沃斯创新</p><p data-i18n="davosDesc">创新大赛二等奖得主</p></div>
+
+        <article class="timeline-item">
+          <div class="timeline-time">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time>2024</time>
+            <span class="timeline-badge">2ND PRIZE</span>
+          </div>
+          <div class="timeline-content">
+            <p class="timeline-role" data-i18n="davosAward">瑞士达沃斯创新</p>
+            <p class="timeline-desc" data-i18n="davosDesc">创新大赛二等奖得主</p>
+          </div>
         </article>
-        <article>
-          <time>2024</time>
-          <div><p class="timeline-role" data-i18n="siemensAward">西门子中国</p><p data-i18n="siemensDesc">中国冠军</p></div>
+
+        <article class="timeline-item">
+          <div class="timeline-time">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time>2024</time>
+            <span class="timeline-badge">CHAMPION</span>
+          </div>
+          <div class="timeline-content">
+            <p class="timeline-role" data-i18n="siemensAward">西门子中国</p>
+            <p class="timeline-desc" data-i18n="siemensDesc">中国冠军</p>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <p class="section-index">04 / CONNECT</p>
-      <h2 data-i18n="contactTitle">让我们创造下一代<br>智能系统。</h2>
-      <a class="email-link" href="mailto:duanlyu8@gmail.com">duanlyu8@gmail.com <span>↗</span></a>
-      <div class="social-links">
-        <a href="https://github.com/duanlyu-cloud" target="_blank" rel="noopener">GitHub ↗</a>
+    <section class="contact reveal" id="contact">
+      <div class="contact-panel hud-frame">
+        <p class="section-index">04 // CONNECT</p>
+        <h2 data-i18n-html="contactTitle">让我们创造下一代<br>智能系统。</h2>
+
+        <div class="contact-actions">
+          <a class="email-link" href="mailto:lyuduan8@gmail.com">
+            <span>lyuduan8@gmail.com</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button type="button" class="button subtle copy-btn" data-copy-email>
+            <span data-copy-label data-i18n="copyEmail">复制邮箱</span>
+            <span class="copy-icon" aria-hidden="true">⌘</span>
+          </button>
+        </div>
+
+        <div class="social-links">
+          <a href="https://github.com/duanlyu-cloud" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
       </div>
     </section>
   </main>
@@ -155,7 +489,10 @@
   <footer>
     <span>© <span id="year"></span> Lin Lan</span>
     <span data-i18n="footer">机器人 · 航天 · 智能系统</span>
+    <a class="back-to-top" href="#top" data-i18n="backToTop">↑ 返回顶部</a>
   </footer>
+
+  <div class="hud-toast" id="hud-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
 </body>
