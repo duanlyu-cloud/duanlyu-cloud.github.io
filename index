@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lin Lan — 控制专业硕士，机器人与航天方向">
+  <meta name="theme-color" content="#090b0f">
+  <title>Lin Lan — Robotics & Aerospace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="grid-canvas" aria-hidden="true"></canvas>
+
+  <nav class="nav">
+    <a class="brand" href="#top"><span class="brand-mark">LL</span><span>Lin Lan</span></a>
+    <div class="nav-links">
+      <a href="#about" data-i18n="navAbout">关于</a>
+      <a href="#projects" data-i18n="navProjects">项目</a>
+      <a href="#experience" data-i18n="navExperience">经历</a>
+      <a href="#contact" data-i18n="navContact">联系</a>
+    </div>
+    <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span><span data-i18n="status">可沟通研究与求职机会</span></p>
+        <h1>Lin <span>Lan</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">在读控制专业硕士 · 致力于机器人、具身智能与航天方向</p>
+        <p class="hero-sub" data-i18n="heroSub">将控制理论、物理 AI 与工程实践结合，构建能够感知、决策并行动于真实世界的智能系统。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects" data-i18n="viewProjects">查看项目 <span>↘</span></a>
+          <a class="button ghost" href="mailto:duanlyu8@gmail.com" data-i18n="contactMe">联系我 <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="orbit" aria-label="Research domains">
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
+        <div class="orbit-core"><span class="core-icon">AI</span></div>
+        <div class="orbit-label label-one" data-i18n="domainEmbodied">具身智能</div>
+        <div class="orbit-label label-two" data-i18n="domainControl">控制系统</div>
+        <div class="orbit-label label-three" data-i18n="domainAerospace">航天</div>
+        <div class="orbit-label label-four" data-i18n="domainAuto">自动驾驶</div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article><strong>01</strong><span data-i18n="metricOne">控制工程</span></article>
+      <article><strong>02</strong><span data-i18n="metricTwo">机器人系统</span></article>
+      <article><strong>03</strong><span data-i18n="metricThree">具身智能</span></article>
+      <article><strong>04</strong><span data-i18n="metricFour">真实世界部署</span></article>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <p class="section-index">01 / PROFILE</p>
+        <h2 data-i18n="aboutTitle">关于我</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-lead" data-i18n="aboutLead">我是一名在读控制专业硕士，专注于机器人、具身智能、自动驾驶与航天领域。</p>
+        <div class="about-copy">
+          <p data-i18n="aboutText">我关注从感知到决策、再到控制执行的完整智能体闭环，追求在复杂、动态和非结构化环境中实现可靠运行。</p>
+          <div class="skill-list">
+            <span>ROS 1 / ROS 2</span>
+            <span>C++</span>
+            <span>Python</span>
+            <span data-i18n="skillControl">控制与系统</span>
+            <span>AI / CV</span>
+            <span>Physical AI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-heading">
+        <p class="section-index">02 / WORK</p>
+        <h2 data-i18n="projectsTitle">精选项目</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <a class="project-top" href="https://github.com/duanlyu-cloud/al-electrolysis-sampling-vehicle" target="_blank" rel="noopener">
+            <div class="project-visual"><span>ROS</span><span>NOETIC</span><span>UGV</span></div>
+            <div class="project-arrow">↗</div>
+          </a>
+          <div class="project-info">
+            <p class="project-type">ROBOTICS / ROS1</p>
+            <h3 data-i18n="projectOneName">铝电解采样无人车</h3>
+            <p data-i18n="projectOneDesc">基于 ROS1 / Ubuntu 20.04 catkin 工作空间的分层模块化机器人系统，面向工业采样场景。</p>
+            <div class="tags"><span>C++</span><span>ROS1</span><span>Ubuntu</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-top" href="https://github.com/duanlyu-cloud/unmanned-special-vehicle" target="_blank" rel="noopener">
+            <div class="project-visual vehicle-two"><span>AUTO</span><span>CONTROL</span><span>UGV</span></div>
+            <div class="project-arrow">↗</div>
+          </a>
+          <div class="project-info">
+            <p class="project-type">AUTONOMOUS SYSTEM</p>
+            <h3 data-i18n="projectTwoName">无人特种车辆</h3>
+            <p data-i18n="projectTwoDesc">面向复杂任务环境的无人车辆工程实践，探索感知、决策与自主执行。</p>
+            <div class="tags"><span>C++</span><span data-i18n="tagAuto">自主系统</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-top" href="https://github.com/duanlyu-cloud/clip-visual-demo" target="_blank" rel="noopener">
+            <div class="project-visual vision"><span>CLIP</span><span>VISION</span><span>AI</span></div>
+            <div class="project-arrow">↗</div>
+          </a>
+          <div class="project-info">
+            <p class="project-type">COMPUTER VISION / AI</p>
+            <h3 data-i18n="projectThreeName">CLIP 可视化演示</h3>
+            <p data-i18n="projectThreeDesc">面向视觉与语义理解的交互式演示，探索多模态人工智能的直观表达。</p>
+            <div class="tags"><span>HTML</span><span>CLIP</span><span>Multimodal</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-heading">
+        <p class="section-index">03 / JOURNEY</p>
+        <h2 data-i18n="experienceTitle">经历与荣誉</h2>
+      </div>
+      <div class="timeline">
+        <article>
+          <time data-i18n="educationPeriod">硕士阶段</time>
+          <div><p class="timeline-role" data-i18n="education">控制专业硕士研究生</p><p data-i18n="educationDesc">控制理论、机器人与智能系统方向</p></div>
+        </article>
+        <article>
+          <time>2024</time>
+          <div><p class="timeline-role" data-i18n="davosAward">瑞士达沃斯创新</p><p data-i18n="davosDesc">创新大赛二等奖得主</p></div>
+        </article>
+        <article>
+          <time>2024</time>
+          <div><p class="timeline-role" data-i18n="siemensAward">西门子中国</p><p data-i18n="siemensDesc">中国冠军</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="section-index">04 / CONNECT</p>
+      <h2 data-i18n="contactTitle">让我们创造下一代<br>智能系统。</h2>
+      <a class="email-link" href="mailto:duanlyu8@gmail.com">duanlyu8@gmail.com <span>↗</span></a>
+      <div class="social-links">
+        <a href="https://github.com/duanlyu-cloud" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Lin Lan</span>
+    <span data-i18n="footer">机器人 · 航天 · 智能系统</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
