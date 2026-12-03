@@ -88,7 +88,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .hero h1 em { margin-inline-start: .035em; font-weight: 400; color: var(--copper); }
 .hero-lead { font-size: clamp(1.25rem, 2.22vw, 1.92rem); font-weight: 500; line-height: 1.45; }
-.hero-description { color: var(--soft-white); max-width: 24rem; margin-top: .8rem; }
+.hero-description { color: var(--soft-white); max-width: 24rem; margin-top: .8rem; text-wrap: pretty; }
 .hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .button {
   display: inline-flex;
@@ -168,7 +168,7 @@ html[lang="en"] .section h2 { font: 400 clamp(2.85rem, 6vw, 5rem)/1 var(--serif)
 .project-list { border-top: 1px solid var(--line); }
 .project {
   display: grid;
-  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr) auto;
+  grid-template-columns: minmax(8rem, .9fr) minmax(0, 2.9fr) minmax(11rem, 1fr);
   align-items: baseline;
   column-gap: clamp(1.25rem, 4vw, 3.5rem);
   row-gap: .5rem;
@@ -178,7 +178,7 @@ html[lang="en"] .section h2 { font: 400 clamp(2.85rem, 6vw, 5rem)/1 var(--serif)
 .project-tools { color: #76503a; font-weight: 600; font-size: .88rem; letter-spacing: .035em; }
 .project h3 { font-size: clamp(1.24rem, 2.5vw, 1.85rem); font-weight: 600; line-height: 1.25; }
 .project-text p { margin-top: .65rem; color: var(--muted); max-width: 39rem; }
-.project-links { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; font-weight: 600; font-size: .9rem; }
+.project-links { display: flex; flex-wrap: wrap; justify-self: end; gap: .4rem 1.15rem; font-weight: 600; font-size: .9rem; }
 .project-links a, .contact-email { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .32em; }
 .project-links a:hover { color: #8d5031; }
 .split-section { display: grid; grid-template-columns: 1fr 1.45fr; gap: 1.5rem 3rem; }
@@ -200,7 +200,7 @@ html[lang="en"] .section h2 { font: 400 clamp(2.85rem, 6vw, 5rem)/1 var(--serif)
   .shell { width: calc(100% - 3.5rem); }
   .orbit { left: 28%; right: -7rem; }
   .project { grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); }
-  .project-links { grid-column: 2; }
+  .project-links { grid-column: 2; justify-self: start; }
 }
 
 @media (max-width: 42rem) {
