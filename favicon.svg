@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#05080d" />
-  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#1b2636" stroke-width="1.5" />
-  <path d="M12 19V12H19M45 12H52V19M12 45V52H19M45 52H52V45" fill="none" stroke="#a9ff68" stroke-width="2" stroke-linecap="square" />
-  <circle cx="32" cy="32" r="20" fill="none" stroke="#58d5ff" stroke-opacity="0.22" stroke-dasharray="3 5" />
-  <circle cx="50" cy="14" r="2.8" fill="#a9ff68" />
-  <text x="31" y="40" text-anchor="middle" fill="#f2f5fa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" letter-spacing="-1">LL</text>
+  <rect width="64" height="64" rx="12" fill="#121417" />
+  <path fill="#f4efe6" d="M13 15h15v2h-5v31h8c6 0 8-4 9-9h2l-1 11H13v-2h5V17h-5z" />
+  <circle cx="48" cy="47" r="3.5" fill="#edb486" />
 </svg>
