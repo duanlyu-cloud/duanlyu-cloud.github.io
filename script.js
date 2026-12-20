@@ -71,10 +71,10 @@ function setLanguage(nextLanguage) {
   language = nextLanguage;
   const english = language === "en";
   document.documentElement.lang = english ? "en" : "zh-CN";
-  document.title = english ? "Lin Lan · Robotics, Autonomy & Control" : chineseTitle;
+  document.title = english ? "Robotics, Autonomy & Control · Portfolio" : chineseTitle;
   if (descriptionMeta) {
     descriptionMeta.content = english
-      ? "Lin Lan, an M.Sc. student in control engineering focusing on robotics, UAV autonomy, and Kubuqi Desert PV remote sensing and cooperative inspection simulation."
+      ? "M.Sc. student in control engineering focusing on robotics, UAV autonomy, and Kubuqi Desert PV remote sensing and cooperative inspection simulation."
       : chineseDescription;
   }
 
