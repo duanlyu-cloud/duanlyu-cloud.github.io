@@ -171,7 +171,7 @@ if (navigator.clipboard && copyButton && copyStatus) {
 /* ── Progressive scroll reveal ────────────────────────────────────────────── */
 function initScrollReveal() {
   if (reducedMotion.matches || typeof IntersectionObserver === "undefined") return;
-  const targets = Array.from(document.querySelectorAll(".about-intro-grid, .stack-card, .vision-panel, .project, .split-section"));
+  const targets = Array.from(document.querySelectorAll(".about-intro-grid, .loop-pipeline, .stack-card, .vision-panel, .project, .split-section"));
   if (!targets.length) return;
 
   document.documentElement.classList.add("js-ready");
@@ -228,6 +228,90 @@ function initCardTilt() {
 }
 
 initCardTilt();
+
+/* ── Interactive 5-Step Pipeline ↔ Stack Card Highlighting ────────────────── */
+function initLoopPipelineLinks() {
+  const pipeline = document.querySelector(".loop-pipeline");
+  const nodes = Array.from(document.querySelectorAll(".loop-node[data-loop-targets]"));
+  const cards = Array.from(document.querySelectorAll(".stack-card[data-stack-id]"));
+  if (!pipeline || !nodes.length || !cards.length) return;
+
+  let pinnedNode = null;
+
+  function applyHighlightByTargets(targetIds, activeNode) {
+    nodes.forEach((node) => {
+      const match = node === activeNode;
+      node.classList.toggle("is-active", match);
+      node.setAttribute("aria-pressed", String(node === pinnedNode));
+    });
+    cards.forEach((card) => {
+      const linked = targetIds.includes(card.dataset.stackId);
+      card.classList.toggle("is-linked", linked);
+      card.classList.toggle("is-dimmed", !linked);
+    });
+  }
+
+  function applyHighlightByCard(stackId) {
+    nodes.forEach((node) => {
+      const targets = (node.dataset.loopTargets || "").split(/\s+/).filter(Boolean);
+      node.classList.toggle("is-active", targets.includes(stackId));
+      node.setAttribute("aria-pressed", String(node === pinnedNode));
+    });
+    cards.forEach((card) => {
+      card.classList.toggle("is-linked", card.dataset.stackId === stackId);
+      card.classList.toggle("is-dimmed", card.dataset.stackId !== stackId);
+    });
+  }
+
+  function clearHighlight() {
+    if (pinnedNode) {
+      const targets = (pinnedNode.dataset.loopTargets || "").split(/\s+/).filter(Boolean);
+      applyHighlightByTargets(targets, pinnedNode);
+      return;
+    }
+    nodes.forEach((node) => {
+      node.classList.remove("is-active");
+      node.setAttribute("aria-pressed", "false");
+    });
+    cards.forEach((card) => {
+      card.classList.remove("is-linked", "is-dimmed");
+    });
+  }
+
+  nodes.forEach((node) => {
+    const targets = (node.dataset.loopTargets || "").split(/\s+/).filter(Boolean);
+    node.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      applyHighlightByTargets(targets, node);
+    });
+    node.addEventListener("pointerleave", clearHighlight);
+    node.addEventListener("focus", () => applyHighlightByTargets(targets, node));
+    node.addEventListener("blur", clearHighlight);
+    node.addEventListener("click", () => {
+      pinnedNode = pinnedNode === node ? null : node;
+      clearHighlight();
+    });
+  });
+
+  cards.forEach((card) => {
+    const stackId = card.dataset.stackId;
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch" || pinnedNode) return;
+      applyHighlightByCard(stackId);
+    });
+    card.addEventListener("pointerleave", clearHighlight);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!pinnedNode) return;
+    if (!pipeline.contains(event.target)) {
+      pinnedNode = null;
+      clearHighlight();
+    }
+  });
+}
+
+initLoopPipelineLinks();
 
 /* ── Lightweight Zero-Dependency WebGL 3D Topographic & Gimbal Scene ──────── */
 function mat4Identity() {

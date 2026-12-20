@@ -111,21 +111,41 @@
           </div>
           <div>
             <p class="about-lead" data-en="My stack centers on robotics, Embodied AI, Physical AI, and intelligent control—spanning end-to-end engineering from algorithm research and simulation validation to hardware-software system integration.">技术栈围绕机器人、具身智能（Embodied AI）、物理 AI（Physical AI）与智能控制展开，具备从算法研发、仿真验证到软硬件系统集成的全链路工程实践经验。</p>
-            <ol class="loop-strip" aria-label="全链路技术闭环" data-en-label="End-to-end technical pipeline">
-              <li data-en="01 Sense">01 感知</li>
-              <li data-en="02 Decide">02 决策</li>
-              <li data-en="03 Plan">03 规划</li>
-              <li data-en="04 Control">04 控制</li>
-              <li data-en="05 Execute">05 执行</li>
-            </ol>
           </div>
         </div>
 
+        <nav class="loop-pipeline" aria-label="全链路技术闭环" data-en-label="End-to-end technical pipeline">
+          <button type="button" class="loop-node" data-loop-targets="ai" aria-pressed="false">
+            <span class="loop-index">01</span>
+            <span class="loop-name" data-en="Sense">感知</span>
+          </button>
+          <span class="loop-connector" aria-hidden="true"></span>
+          <button type="button" class="loop-node" data-loop-targets="ai control" aria-pressed="false">
+            <span class="loop-index">02</span>
+            <span class="loop-name" data-en="Decide">决策</span>
+          </button>
+          <span class="loop-connector" aria-hidden="true"></span>
+          <button type="button" class="loop-node" data-loop-targets="control" aria-pressed="false">
+            <span class="loop-index">03</span>
+            <span class="loop-name" data-en="Plan">规划</span>
+          </button>
+          <span class="loop-connector" aria-hidden="true"></span>
+          <button type="button" class="loop-node" data-loop-targets="control" aria-pressed="false">
+            <span class="loop-index">04</span>
+            <span class="loop-name" data-en="Control">控制</span>
+          </button>
+          <span class="loop-connector" aria-hidden="true"></span>
+          <button type="button" class="loop-node" data-loop-targets="systems" aria-pressed="false">
+            <span class="loop-index">05</span>
+            <span class="loop-name" data-en="Execute">执行</span>
+          </button>
+        </nav>
+
         <div class="stack-grid">
-          <article class="stack-card card-3d">
+          <article class="stack-card card-3d" data-stack-id="ai">
             <p class="stack-kicker">01 · INTELLIGENCE CORE</p>
             <h3 data-en="AI &amp; Multimodal Learning">人工智能与多模态学习</h3>
-            <p class="stack-summary" data-en="PyTorch deep learning experience across multimodal feature fusion, vision-language models, and generative architectures, continuously advancing into embodied frontiers.">具备 PyTorch 深度学习研发经验，聚焦多模态特征融合、视觉语言模型与生成式建模，持续深入具身前沿范式。</p>
+            <p class="stack-summary" data-en="Building PyTorch deep-learning pipelines across multimodal feature fusion, vision-language understanding, and generative modeling, while advancing into embodied AI frontiers.">基于 PyTorch 开展深度学习研发，聚焦多模态特征融合、视觉语言理解与生成式建模，持续探索具身智能前沿范式。</p>
             <ul class="stack-tags">
               <li>PyTorch</li>
               <li>Transformer</li>
@@ -134,18 +154,23 @@
               <li>Diffusion</li>
               <li>DiT</li>
               <li>VLM</li>
-              <li data-en="Multimodal Fusion">多模态融合</li>
+              <li data-en="Multimodal Fusion (MMF)">多模态融合 (MMF)</li>
             </ul>
             <div class="stack-meta">
               <span class="stack-meta-label" data-en="Frontier">前沿方向</span>
-              <span class="stack-meta-value" data-en="VLA · Flow Matching · World Models · RL">VLA · Flow Matching · 世界模型 · 强化学习</span>
+              <ul class="stack-subtags">
+                <li>VLA</li>
+                <li>Flow Matching</li>
+                <li data-en="World Models (WM)">世界模型 (WM)</li>
+                <li data-en="Reinforcement Learning (RL)">强化学习 (RL)</li>
+              </ul>
             </div>
           </article>
 
-          <article class="stack-card card-3d">
+          <article class="stack-card card-3d" data-stack-id="control">
             <p class="stack-kicker">02 · PLANNING &amp; CONTROL</p>
             <h3 data-en="Planning &amp; Motion Control">机器人决策规划与运动控制</h3>
-            <p class="stack-summary" data-en="Project experience in kinematics, inverse kinematics, trajectory planning, visual servoing, and precision motion control, focused on planning and coordination under physical constraints.">拥有运动学建模、逆运动学、轨迹规划、视觉伺服与精密运动控制项目经验，专注物理约束下的规划与多机协同算法。</p>
+            <p class="stack-summary" data-en="Spanning kinematics, inverse kinematics, trajectory planning, and visual servoing, focused on precision motion control and multi-agent planning under physical constraints.">涵盖运动学建模、逆运动学、轨迹规划与视觉伺服全流程，专注物理约束下的精密运动控制与多机协同规划算法。</p>
             <ul class="stack-tags">
               <li>ROS 2</li>
               <li>MoveIt 2</li>
@@ -153,37 +178,48 @@
               <li>URDF</li>
               <li>OMPL</li>
               <li data-en="Kinematics / IK">运动学 / IK</li>
-              <li data-en="Visual Servoing">视觉伺服</li>
+              <li data-en="Visual Servoing (VS)">视觉伺服 (VS)</li>
             </ul>
             <div class="stack-meta">
-              <span class="stack-meta-label" data-en="Algorithms">核心算法</span>
-              <span class="stack-meta-value">A* · RRT* · MPC · QP · MRTA · CPP</span>
+              <span class="stack-meta-label" data-en="Core Algorithms">核心算法</span>
+              <ul class="stack-subtags">
+                <li>A*</li>
+                <li>RRT*</li>
+                <li>MPC</li>
+                <li>QP</li>
+                <li>MRTA</li>
+                <li>CPP</li>
+              </ul>
             </div>
           </article>
 
-          <article class="stack-card card-3d">
+          <article class="stack-card card-3d" data-stack-id="systems">
             <p class="stack-kicker">03 · SYSTEMS &amp; EDGE</p>
             <h3 data-en="Engineering &amp; Deployment">工程开发与系统部署</h3>
-            <p class="stack-summary" data-en="Hands-on experience in multi-GPU distributed training, model debugging, simulation validation, and embedded integration from prototypes to edge robotic deployment.">具备多 GPU 分布式训练、模型调试、仿真验证与嵌入式开发经验，贯通算法原型到机器人软硬件协同集成与边缘部署。</p>
+            <p class="stack-summary" data-en="Bridging multi-GPU distributed training, simulation validation, and embedded development to deploy prototypes onto integrated robotic hardware and edge platforms.">打通多 GPU 分布式训练、仿真验证到嵌入式开发链路，实现算法原型向机器人软硬件协同集成与边缘平台的高效部署。</p>
             <ul class="stack-tags">
               <li>Python</li>
               <li>C / C++</li>
               <li>Linux</li>
               <li>Git</li>
               <li>CUDA</li>
-              <li data-en="Multi-GPU">多 GPU 训练</li>
+              <li data-en="Multi-GPU (DDP)">多 GPU 训练 (DDP)</li>
             </ul>
             <div class="stack-meta">
               <span class="stack-meta-label" data-en="Embedded &amp; Edge">硬件与边缘</span>
-              <span class="stack-meta-value" data-en="STM32 MCU · NVIDIA Jetson · HW-SW Integration">STM32 MCU · NVIDIA Jetson · 软硬件协同</span>
+              <ul class="stack-subtags">
+                <li>STM32 (MCU)</li>
+                <li>NVIDIA Jetson</li>
+                <li data-en="HW-SW Integration">软硬件协同 (HW-SW)</li>
+              </ul>
             </div>
           </article>
         </div>
 
-        <aside class="vision-panel" aria-labelledby="vision-label">
+        <blockquote class="vision-panel" aria-labelledby="vision-label">
           <p id="vision-label" class="vision-kicker" data-en="Long-Term Direction">长期发展方向</p>
-          <p class="vision-text" data-en="Dedicated to the deep convergence of AI and robotic control—advancing Embodied AI, autonomous decision-making, motion generation, precision control, and physically constrained intelligent systems from multimodal perception to physical execution.">长期致力于 AI 与机器人控制的深度融合，重点关注具身智能、机器人自主决策、运动生成、精密运动控制及物理约束下的智能系统，构建从多模态感知、认知决策、运动规划到物理执行的智能机器人系统。</p>
-        </aside>
+          <p class="vision-text" data-en="Committed to the deep convergence of AI and robotic control across Embodied AI, autonomous decision-making, motion generation, and precision control under physical constraints—unifying multimodal perception, cognitive reasoning, motion planning, and real-world execution into capable robotic systems.">长期致力于 AI 与机器人控制的深度融合，聚焦具身智能、自主决策、运动生成与物理约束下的精密控制——以多模态感知为起点，贯通认知决策、运动规划与物理执行，打造真正立足现实世界的智能机器人系统。</p>
+        </blockquote>
       </section>
 
       <section id="projects" class="shell section" aria-labelledby="projects-title">
