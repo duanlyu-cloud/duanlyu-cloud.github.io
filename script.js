@@ -71,10 +71,10 @@ function setLanguage(nextLanguage) {
   language = nextLanguage;
   const english = language === "en";
   document.documentElement.lang = english ? "en" : "zh-CN";
-  document.title = english ? "Robotics, Autonomy & Control · Portfolio" : chineseTitle;
+  document.title = english ? "Unmanned Systems, Multimodal Fusion & Physical AI · Portfolio" : chineseTitle;
   if (descriptionMeta) {
     descriptionMeta.content = english
-      ? "M.Sc. student in control engineering focusing on robotics, UAV autonomy, and Kubuqi Desert PV remote sensing and cooperative inspection simulation."
+      ? "Grounded in control theory, embodied in robotic systems, and powered by multimodal AI and generative models—focusing on Unmanned Systems, Multimodal Fusion, and Physical AI."
       : chineseDescription;
   }
 
@@ -171,7 +171,7 @@ if (navigator.clipboard && copyButton && copyStatus) {
 /* ── Progressive scroll reveal ────────────────────────────────────────────── */
 function initScrollReveal() {
   if (reducedMotion.matches || typeof IntersectionObserver === "undefined") return;
-  const targets = Array.from(document.querySelectorAll(".project, .split-section"));
+  const targets = Array.from(document.querySelectorAll(".about-intro-grid, .stack-card, .vision-panel, .project, .split-section"));
   if (!targets.length) return;
 
   document.documentElement.classList.add("js-ready");
