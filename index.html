@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lin Lan 的个人主页。控制工程硕士在读，关注机器人、具身智能、自动驾驶和航天。">
-  <meta name="theme-color" content="#121417">
+  <meta name="description" content="Lin Lan 的个人主页。控制工程硕士在读，关注机器人控制、无人机自主系统，以及面向库布其沙漠光伏站的遥感建模与空地协同巡检仿真。">
+  <meta name="theme-color" content="#0e1116">
   <link rel="canonical" href="https://duanlyu-cloud.github.io/">
-  <meta property="og:title" content="Lin Lan · 机器人与控制">
-  <meta property="og:description" content="控制工程硕士在读。这里收录我参与的机器人和自主系统项目。">
+  <meta property="og:title" content="Lin Lan · 机器人、自主系统与控制">
+  <meta property="og:description" content="控制工程硕士在读。收录机器人控制、库布其沙漠光伏站自主巡检仿真模块与多模态算法等项目。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://duanlyu-cloud.github.io/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary">
-  <title>Lin Lan · 机器人与控制</title>
+  <title>Lin Lan · 机器人、自主系统与控制</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -41,116 +41,259 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow" data-en="Control Engineering · M.Sc. student">控制工程 · 硕士在读</p>
+          <p class="eyebrow" data-en="Control Engineering · M.Sc. Student">控制工程 · 硕士在读</p>
           <h1 id="hero-title" lang="en">Lin <em>Lan</em></h1>
-          <p class="hero-lead" data-en="Robotics, autonomy &amp; aerospace.">机器人、自动驾驶与航天。</p>
-          <p class="hero-description" data-en="I’ve worked on a ROS sampling rover and built closed-loop control for a six-axis arm.">我参与过 ROS 采样车项目，也做过六轴机械臂的闭环控制。</p>
+          <p class="hero-lead" data-en="Robotics, UAV autonomy &amp; aerospace.">机器人、无人机自主系统与航天。</p>
+          <p class="hero-description" data-en="I work across ROS mobile manipulators and six-axis arm control, as well as Kubuqi Desert PV remote sensing modeling, mobile UAV dock digital prototypes, and air-ground inspection dispatch simulation.">专注机器人从感知到执行的闭环控制，涵盖 ROS 采样车与六轴机械臂控制，以及面向库布其沙漠光伏站的遥感地形建模、移动无人机巢仿真与空地协同巡检调度。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects" data-en="View projects">查看项目</a>
+            <a class="button button-primary" href="#projects" data-en="Explore work">查看项目与仿真</a>
             <a class="button button-outline" href="#contact" data-en="Get in touch">联系我</a>
           </div>
+          <ul class="hero-metrics" aria-label="技术方向概览" data-en-label="Technical focus summary">
+            <li>
+              <span class="metric-label" data-en="Focus">方向</span>
+              <span class="metric-value" data-en="ROS · UAV · Geospatial">ROS · 无人机 · 遥感仿真</span>
+            </li>
+            <li>
+              <span class="metric-label" data-en="Selected">收录</span>
+              <span class="metric-value" data-en="5 Open-Source Projects">5 项开源项目</span>
+            </li>
+          </ul>
         </div>
-        <div class="orbit" aria-hidden="true">
-          <div class="orbit-fallback"></div>
-          <canvas id="orbit-canvas"></canvas>
+
+        <div class="spatial-stage" aria-hidden="true">
+          <svg class="spatial-fallback" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="rgba(140, 162, 184, 0.22)" stroke-width="1">
+              <path d="M90 320 L320 230 L550 320 L320 410 Z"/>
+              <path d="M148 297 L378 387"/>
+              <path d="M205 275 L435 365"/>
+              <path d="M262 252 L492 342"/>
+              <path d="M148 343 L378 253"/>
+              <path d="M205 365 L435 275"/>
+              <path d="M262 388 L492 298"/>
+            </g>
+            <g stroke="rgba(213, 165, 122, 0.34)" stroke-width="1">
+              <ellipse cx="326" cy="218" rx="178" ry="64" transform="rotate(-14 326 218)"/>
+              <ellipse cx="326" cy="218" rx="122" ry="44" transform="rotate(-14 326 218)" stroke="rgba(213, 165, 122, 0.2)"/>
+              <path d="M174 246 C236 164 402 152 478 214" stroke="rgba(213, 165, 122, 0.55)" stroke-dasharray="4 5"/>
+            </g>
+            <circle cx="348" cy="176" r="3.5" fill="#d5a57a"/>
+          </svg>
+          <canvas id="spatial-canvas"></canvas>
+          <div class="stage-caption" aria-hidden="true">
+            <span>ENU · TOPOGRAPHIC WIREFRAME</span>
+            <span class="stage-status" data-stage-renderer>WEBGL 3D</span>
+          </div>
         </div>
-        <button class="motion-toggle" type="button" hidden data-en="Pause particles">暂停粒子</button>
+
+        <button class="motion-toggle" type="button" hidden data-en="Pause 3D motion">暂停 3D 动效</button>
       </div>
     </section>
 
     <div class="content">
       <section id="projects" class="shell section" aria-labelledby="projects-title">
         <header class="section-heading">
-          <h2 id="projects-title" data-en="Selected projects">精选项目</h2>
+          <div>
+            <p class="section-kicker" data-en="Open-Source Portfolio">工程与研究实践</p>
+            <h2 id="projects-title" data-en="Selected Projects">精选项目</h2>
+          </div>
           <div class="filters" role="group" aria-label="筛选项目" data-en-label="Filter projects" hidden>
             <button type="button" data-filter="all" aria-pressed="true" data-en="All">全部</button>
-            <button type="button" data-filter="robotics" aria-pressed="false" data-en="Robotics">机器人</button>
-            <button type="button" data-filter="autonomous" aria-pressed="false" data-en="Autonomy">自主系统</button>
-            <button type="button" data-filter="vision" aria-pressed="false" data-en="Multimodal">多模态</button>
+            <button type="button" data-filter="robotics" aria-pressed="false" data-en="Robotics &amp; Control">机器人与控制</button>
+            <button type="button" data-filter="uav" aria-pressed="false" data-en="UAV &amp; Simulation">无人机与仿真</button>
+            <button type="button" data-filter="geospatial" aria-pressed="false" data-en="Remote Sensing">遥感与空间</button>
+            <button type="button" data-filter="vision" aria-pressed="false" data-en="Multimodal">多模态与视觉</button>
           </div>
         </header>
 
-        <div class="project-list">
-          <article class="project" data-category="autonomous">
-            <p class="project-tools">ROS 2 · AR4</p>
-            <div class="project-text">
-              <h3 data-en="Special-purpose vehicle automation">特种车无人化装拆系统</h3>
-              <p data-en="I designed the overall system and built the upstream ROS 2 controller, covering task scheduling, six-axis arm control and servo slide motion.">负责总体方案与 ROS 2 上游系统，工作包括装拆任务调度、六轴机械臂闭环控制和伺服滑台控制。</p>
+        <div class="card-grid">
+          <article class="project project-featured card-3d" id="kubuqi-pv-uav-sim" data-category="uav geospatial">
+            <div class="card-top">
+              <p class="project-tools">Python · GeoTIFF / DEM · SolidWorks / Blender · VRP / MILP</p>
+              <span class="status-badge status-open" data-en="Open Source">开源仓库</span>
             </div>
+            <div class="project-text">
+              <h3 data-en="kubuqi-pv-uav-sim · Kubuqi Desert PV Inspection Simulation Suite">kubuqi-pv-uav-sim · 库布其沙漠光伏智能巡检开源仿真套件</h3>
+              <p data-en="An open-source toolkit designed to lower the barrier for intelligent inspection research at the Kubuqi Desert PV Station, packaging four decoupled, reproducible modules: remote sensing/DEM modeling, UAV flight &amp; energy simulation, a parametric tracked mobile UAV dock prototype, and terrain-constrained air-ground dispatch benchmarks.">面向库布其沙漠光伏站智能巡检研发的开源算法与仿真套件，旨在降低相关领域研究者与工程团队的入门门槛。仓库解耦封装遥感地形建模、无人机飞行仿真、履带移动机巢数字样机与空地协同调度四大可复现模块。</p>
+            </div>
+
+            <div class="featured-pillars">
+              <div class="pillar-item">
+                <p class="pillar-tag">GeoTIFF · DEM · ENU</p>
+                <h4 data-en="Remote Sensing &amp; Geospatial Modeling">遥感数据处理与应用</h4>
+                <p data-en="10 m Sentinel-2A + 30 m Copernicus GLO-30 aligned to local ENU (error 3.6×10⁻⁵ m); PV segmentation, water/void masking, and single-component road topology across ~12.4 km² &amp; ~45.6 km² reference areas.">Sentinel-2A 与 Copernicus GLO-30 单源 ENU 对齐（实测误差 3.6×10⁻⁵ m），在南北两处约 12.4 / 45.6 km² 参考区完成光伏分割、水体留白与单连通拓扑提取。</p>
+              </div>
+              <div class="pillar-item">
+                <p class="pillar-tag">Coverage · Wind / Energy</p>
+                <h4 data-en="UAV System Modeling &amp; Simulation">无人机系统建模与仿真</h4>
+                <p data-en="Scanline 2-opt coverage, 3D A* terrain transit, headwind/cold-battery derating (+60.6 to +227.8 Wh reserve after splitting); 100% completion across 30 Monte Carlo runs, coverage 0.856 → 0.971.">蛇形覆盖 + 3D A* 仿地转场、方向风低温能耗拆片（余量 +60.6 ~ +227.8 Wh）；30 组蒙特卡洛扰动完成率 100%，定向复拍有效覆盖 0.856 → 0.971。</p>
+              </div>
+              <div class="pillar-item">
+                <p class="pillar-tag">SolidWorks · Blender · GLB</p>
+                <h4 data-en="Mobile UAV Dock Prototype">移动无人机巢参数化仿真</h4>
+                <p data-en="Single-YAML parametric tracked dock (1200×1200 mm pad, sliding hatch, dual virtual cameras) with animated GLB asset; triggers pad relocation automatically under ≤ 1.86° slope limits.">单一 YAML 参数驱动履带式移动机巢（1200×1200 mm 起降台、滑轨舱盖、双虚拟相机）及动画 GLB 导出，坡度收紧至 ≤ 1.86° 自动触发安全迁站。</p>
+              </div>
+              <div class="pillar-item">
+                <p class="pillar-tag">VRP · MILP / ALNS · Local Search</p>
+                <h4 data-en="Inspection Strategy &amp; Dispatch">无人机巡检策略与协同调度</h4>
+                <p data-en="L0–L3 SLA protection, 30 m steep-grade routing (−46.4% exposure &gt;5°), fleet local search (−15.3% makespan vs. greedy), and joint siting (−38.55 km drive, −3.67 h vs. nearest-stop).">L0–L3 分级硬保护与 30 m 坡度路由（&gt;5° 暴露 −46.4%），车队局部搜索较贪心缩短工期 15.3%，联合选址较最近邻减车程 38.55 km、省时 3.67 h。</p>
+              </div>
+            </div>
+
             <div class="project-links">
-              <a href="https://github.com/duanlyu-cloud/unmanned-special-vehicle" data-en="Source code">查看源码</a>
+              <a href="https://github.com/duanlyu-cloud/kubuqi-pv-uav-sim" target="_blank" rel="noopener noreferrer" data-en="Source code">查看源码</a>
+              <span class="project-meta-note" data-en="MIT License · Public remote sensing &amp; deterministic simulation">MIT 协议 · 公开遥感与确定性仿真基准</span>
             </div>
           </article>
-          <article class="project" data-category="robotics">
-            <p class="project-tools">ROS 1 · MoveIt</p>
+
+          <article class="project card-3d" data-category="robotics">
+            <div class="card-top">
+              <p class="project-tools">ROS 2 · AR4 · C++</p>
+              <span class="status-badge status-open" data-en="Open Source">开源仓库</span>
+            </div>
             <div class="project-text">
-              <h3 data-en="Aluminium electrolysis sampling rover">铝电解采样无人车</h3>
-              <p data-en="Our team used a mobile base and a six-axis arm to automate sampling. The rover navigates to the work area, locates the sample with a depth camera and picks it up.">小组实训项目。移动底盘导航到采样工位，深度相机定位铝样，再由六轴机械臂完成抓取。</p>
+              <h3 data-en="Special-Purpose Vehicle Automation">特种车无人化装拆系统</h3>
+              <p data-en="Designed the overall system architecture and built the upstream ROS 2 controller, covering task scheduling, six-axis arm closed-loop control, and servo slide motion.">负责总体方案与 ROS 2 上游系统，工作涵盖装拆任务调度、六轴机械臂闭环控制与伺服滑台协同运动控制。</p>
             </div>
             <div class="project-links">
-              <a href="https://github.com/duanlyu-cloud/al-electrolysis-sampling-vehicle" data-en="Source code">查看源码</a>
+              <a href="https://github.com/duanlyu-cloud/unmanned-special-vehicle" target="_blank" rel="noopener noreferrer" data-en="Source code">查看源码</a>
             </div>
           </article>
-          <article class="project" id="gmcm-hit" data-category="vision">
-            <p class="project-tools">Python · PyTorch</p>
+
+          <article class="project card-3d" data-category="robotics">
+            <div class="card-top">
+              <p class="project-tools">ROS 1 · MoveIt · Depth</p>
+              <span class="status-badge status-open" data-en="Open Source">开源仓库</span>
+            </div>
             <div class="project-text">
-              <h3 data-en="GMCM-HIT · Multimodal sentiment prediction">GMCM-HIT · 多模态情感预测</h3>
-              <p data-en="Problem E of the 2026 Huawei Cup Graduate Mathematical Contest in Modeling. The project predicts sentiment polarity and intensity from text, audio and visual features, tests robustness to missing inputs, and uses masking experiments to interpret predictions.">2026 年「华为杯」中国研究生数学建模竞赛 E 题。用文本、语音和视觉特征预测情感极性与强度，检验模态缺失时的表现，并用遮蔽实验解释预测结果。</p>
+              <h3 data-en="Aluminium Electrolysis Sampling Rover">铝电解采样无人车</h3>
+              <p data-en="Team engineering project pairing a mobile base with a six-axis manipulator for automated sampling: autonomous navigation to the workstation, depth-camera sample localization, and motion-planned grasping.">小组实训项目。移动底盘自主导航至采样工位，结合深度相机完成铝样定位，并由六轴机械臂规划抓取。</p>
             </div>
             <div class="project-links">
-              <a href="https://github.com/Oballon/GMCM-HIT" data-en="Source code">查看源码</a>
+              <a href="https://github.com/duanlyu-cloud/al-electrolysis-sampling-vehicle" target="_blank" rel="noopener noreferrer" data-en="Source code">查看源码</a>
             </div>
           </article>
-          <article class="project" data-category="vision">
-            <p class="project-tools">CLIP · Web</p>
+
+          <article class="project card-3d" id="gmcm-hit" data-category="vision">
+            <div class="card-top">
+              <p class="project-tools">Python · PyTorch · LoRA</p>
+              <span class="status-badge status-open" data-en="Open Source">开源仓库</span>
+            </div>
             <div class="project-text">
-              <h3 data-en="CLIP visual demo">CLIP 可视化演示</h3>
-              <p data-en="An interactive walkthrough of how CLIP learns to match images and text.">一个可以跟着操作的网页演示，直观呈现 CLIP 如何学习图像和文字之间的对应关系。</p>
+              <h3 data-en="GMCM-HIT · Multimodal Sentiment Prediction">GMCM-HIT · 多模态情感预测</h3>
+              <p data-en="Problem E of the 2026 Huawei Cup Graduate Mathematical Contest in Modeling. Predicts sentiment polarity and intensity from text, audio, and visual streams, evaluates robustness under missing modalities, and interprets predictions via masking experiments.">2026 年「华为杯」中国研究生数学建模竞赛 E 题。融合文本、语音与视觉特征联合预测情感极性与强度，系统验证模态缺失鲁棒性，并通过遮蔽实验完成预测可解释性分析。</p>
             </div>
             <div class="project-links">
-              <a href="https://duanlyu-cloud.github.io/clip-visual-demo/clip.html" data-en="Try the demo">在线演示</a>
-              <a href="https://github.com/duanlyu-cloud/clip-visual-demo" data-en="Source code">查看源码</a>
+              <a href="https://github.com/Oballon/GMCM-HIT" target="_blank" rel="noopener noreferrer" data-en="Source code">查看源码</a>
+            </div>
+          </article>
+
+          <article class="project card-3d" data-category="vision">
+            <div class="card-top">
+              <p class="project-tools">CLIP · Interactive Web</p>
+              <span class="status-badge status-open" data-en="Open Source &amp; Demo">开源与演示</span>
+            </div>
+            <div class="project-text">
+              <h3 data-en="CLIP Visual Demo">CLIP 可视化演示</h3>
+              <p data-en="An interactive web walkthrough illustrating contrastive alignment between image and text embeddings in CLIP.">面向原理理解的交互式网页演示，直观呈现 CLIP 如何通过对比学习建立图像与文本语义空间的对应关系。</p>
+            </div>
+            <div class="project-links">
+              <a href="https://duanlyu-cloud.github.io/clip-visual-demo/clip.html" target="_blank" rel="noopener noreferrer" data-en="Live demo">在线演示</a>
+              <a href="https://github.com/duanlyu-cloud/clip-visual-demo" target="_blank" rel="noopener noreferrer" data-en="Source code">查看源码</a>
             </div>
           </article>
         </div>
       </section>
 
       <section id="about" class="shell section split-section" aria-labelledby="about-title">
-        <h2 id="about-title" data-en="About">关于我</h2>
+        <div>
+          <p class="section-kicker" data-en="Profile">个人简介</p>
+          <h2 id="about-title" data-en="About">关于我</h2>
+        </div>
         <div class="about-copy">
-          <p data-en="I study control engineering. I’m interested in what happens between sensing a target and getting a robot to act on it, from task decisions to feedback from the hardware. My broader interests include embodied AI, autonomous driving and aerospace.">我读的是控制工程，关心机器人从感知目标到真机做出动作的过程，包括任务决策和执行后的反馈。我也关注具身智能、自动驾驶与航天。</p>
-          <p class="about-tools">ROS 1 / ROS 2 · C++ · Python · MoveIt · Gazebo</p>
+          <p data-en="I study control engineering and focus on the loop between spatial perception, task decision-making, and reliable physical execution—spanning mobile manipulators, UAV autonomy, geospatial terrain simulation, and aerospace systems.">我读的是控制工程，关注自主系统从空间感知、任务决策到物理执行与反馈的完整闭环。研究与工程实践涵盖移动操作机器人、无人机自主系统、遥感地形仿真，也持续关注具身智能、自动驾驶与航天方向。</p>
+          <ul class="skill-tags" aria-label="核心技术栈" data-en-label="Core technical stack">
+            <li>ROS 1 / ROS 2</li>
+            <li>C++</li>
+            <li>Python</li>
+            <li>MoveIt</li>
+            <li>Gazebo</li>
+            <li>PyTorch</li>
+            <li>SolidWorks</li>
+            <li>Blender / WebGL</li>
+            <li>GeoTIFF / DEM</li>
+          </ul>
         </div>
       </section>
 
       <section id="experience" class="shell section split-section experience" aria-labelledby="experience-title">
-        <h2 id="experience-title" data-en="Experience &amp; honors">经历与荣誉</h2>
-        <dl class="experience-list">
-          <div>
-            <dt data-en="Master’s studies">硕士阶段</dt>
-            <dd data-en="Control Engineering · Robotics and intelligent systems">控制工程 · 机器人与智能系统方向</dd>
+        <div>
+          <p class="section-kicker" data-en="Background">教育与奖项</p>
+          <h2 id="experience-title" data-en="Experience &amp; Honors">经历与荣誉</h2>
+        </div>
+        <div class="experience-body">
+          <dl class="experience-list">
+            <div>
+              <dt data-en="Master's Studies">硕士阶段</dt>
+              <dd data-en="Control Engineering · Robotics and intelligent systems">控制工程 · 机器人与智能系统方向</dd>
+            </div>
+            <div>
+              <dt><time datetime="2024">2024</time></dt>
+              <dd class="experience-award">
+                <span data-en="Davos Innovation Competition, Switzerland · Second Prize">瑞士达沃斯创新大赛 · 二等奖</span>
+                <button type="button" class="cert-inline-trigger" data-cert-open="davos" data-en="Certificate">查看证书</button>
+              </dd>
+            </div>
+            <div>
+              <dt><time datetime="2024">2024</time></dt>
+              <dd class="experience-award">
+                <span data-en="Siemens China · National Champion">西门子中国 · 中国冠军</span>
+                <button type="button" class="cert-inline-trigger" data-cert-open="siemens" data-en="Certificate">查看证书</button>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="cert-gallery" aria-label="获奖证书预览" data-en-label="Award certificate previews">
+            <button type="button" class="cert-card card-3d" data-cert-open="davos">
+              <figure>
+                <div class="cert-thumb">
+                  <img src="assets/certs/icanx-davos-2024.jpg" alt="2024 年瑞士达沃斯 iCANX 创新大赛二等奖证书（已脱敏）" data-en-alt="2024 iCANX Innovation Award Second Prize certificate (other names redacted)" loading="lazy" decoding="async">
+                </div>
+                <figcaption>
+                  <strong data-en="iCANX Davos Innovation Award 2024 · Second Prize">iCANX 瑞士达沃斯创新大赛 · 二等奖</strong>
+                  <span data-en="July 2024 · Other names redacted">2024 年 7 月 · 已对其他成员及导师姓名脱敏</span>
+                </figcaption>
+              </figure>
+            </button>
+
+            <button type="button" class="cert-card card-3d" data-cert-open="siemens">
+              <figure>
+                <div class="cert-thumb">
+                  <img src="assets/certs/siemens-cimc-2024.jpg" alt="2024 年西门子杯中国智能制造挑战赛全国总决赛特等奖证书" data-en-alt="2024 Siemens Cup CIMC National Finals Grand Prize certificate" loading="lazy" decoding="async">
+                </div>
+                <figcaption>
+                  <strong data-en="Siemens Cup CIMC 2024 · National Grand Prize">2024 西门子杯智能制造挑战赛 · 特等奖</strong>
+                  <span data-en="National Finals · Open Exploration">全国总决赛 · 自由探索方向</span>
+                </figcaption>
+              </figure>
+            </button>
           </div>
-          <div>
-            <dt><time datetime="2024">2024</time></dt>
-            <dd data-en="Davos Innovation Competition, Switzerland · Second prize">瑞士达沃斯创新大赛 · 二等奖</dd>
-          </div>
-          <div>
-            <dt><time datetime="2024">2024</time></dt>
-            <dd data-en="Siemens China · National champion">西门子中国 · 中国冠军</dd>
-          </div>
-        </dl>
+        </div>
       </section>
     </div>
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="shell section split-section">
-        <h2 id="contact-title" data-en="Contact">联系我</h2>
         <div>
-          <p data-en="I’m open to research collaborations and engineering roles.">欢迎联系我交流科研合作或工程岗位机会。</p>
+          <p class="section-kicker section-kicker-dark" data-en="Get in Touch">交流与合作</p>
+          <h2 id="contact-title" data-en="Contact">联系我</h2>
+        </div>
+        <div>
+          <p data-en="I'm open to research collaborations and robotics / autonomy engineering roles.">欢迎联系我交流科研合作、机器人控制或无人机自主系统工程岗位机会。</p>
           <a class="contact-email" href="mailto:lyuduan8@gmail.com">lyuduan8@gmail.com</a>
           <div class="contact-actions">
             <button class="button button-outline" type="button" data-copy-email hidden data-en="Copy email">复制邮箱</button>
-            <a class="button button-outline" href="https://github.com/duanlyu-cloud">GitHub</a>
+            <a class="button button-outline" href="https://github.com/duanlyu-cloud" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
           <p class="copy-status" role="status"></p>
         </div>
@@ -162,5 +305,16 @@
     <span>© <span id="year">2026</span> Lin Lan</span>
     <a href="#top" data-en="Back to top">返回顶部</a>
   </footer>
+
+  <dialog class="cert-dialog" id="cert-dialog" aria-labelledby="cert-dialog-title">
+    <div class="cert-dialog-header">
+      <h3 id="cert-dialog-title"></h3>
+      <button type="button" class="cert-dialog-close" data-cert-close data-en="Close" data-en-label="Close certificate preview" aria-label="关闭证书预览">关闭</button>
+    </div>
+    <div class="cert-dialog-stage">
+      <img id="cert-dialog-img" src="" alt="">
+    </div>
+    <p class="cert-dialog-note" id="cert-dialog-note"></p>
+  </dialog>
 </body>
 </html>
